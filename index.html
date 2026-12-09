@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Last Night of 2026</title>
+<meta name="claude:search" content="A New Year's Eve house party invitation page in a loud disco poster style. Guests see a live countdown to midnight, open navigation to the host's home, save the date to their calendar, meet the guest list as tilted photo cards, spin a dare roulette, and send an RSVP with a drink and song request over WhatsApp. Also called a party invite, e-invite or RSVP page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+/* Plan: one disco-poster world, single theme. Violet night, sticker-like paper cards tilted off-grid, chunky display type. Boldness lives in the type and stickers; layout stays one simple column. */
+:root{--ink:#1a0b2e;--deep:#2a1250;--pink:#ff3d8b;--sun:#ffd23f;--aqua:#3df2e0;--paper:#fff6e5;--mute:#cbbbe9;
+--display:"Bagel Fat One","Arial Black",Impact,sans-serif;--body:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html{background:var(--ink)}
+body{margin:0;background:radial-gradient(90% 40% at 50% 0%,#4a1d8a 0%,var(--ink) 70%) no-repeat var(--ink);color:var(--paper);font-family:var(--body);font-size:16px;line-height:1.5;overflow-x:hidden}
+main{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:0 18px 72px;display:flex;flex-direction:column;gap:60px}
+h1,h2{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance;line-height:1}
+h2{font-size:clamp(2rem,9vw,2.7rem);color:var(--sun)}
+.num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--pink);color:var(--ink);font-family:var(--display);font-size:1.1rem;transform:rotate(-8deg);flex:none}
+.head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.sub{color:var(--mute);margin:-8px 0 18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:800;font-size:1rem;text-decoration:none;border:0;cursor:pointer;padding:14px 22px;border-radius:14px;background:var(--sun);color:var(--ink);box-shadow:4px 4px 0 var(--pink)}
+.btn.alt{background:var(--aqua);box-shadow:4px 4px 0 var(--paper)}
+.btn.maybe{background:var(--pink);color:var(--ink);box-shadow:4px 4px 0 var(--sun)}
+.btn.ghost{background:transparent;color:var(--paper);box-shadow:none;border:2px solid var(--mute)}
+.btn:active{transform:translate(2px,2px)}
+a:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible,input[type=text]:focus-visible,label:focus-within{outline:3px solid var(--aqua);outline-offset:3px}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<main>
+
+<style>
+.hero{display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}
+.cord{width:2px;height:34px;background:var(--mute)}
+.ball{width:112px;aspect-ratio:1;border-radius:50%;margin-top:-18px;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95),transparent 28%),repeating-linear-gradient(0deg,rgba(26,11,46,.6) 0 2px,transparent 2px 14px),repeating-linear-gradient(90deg,rgba(26,11,46,.6) 0 2px,transparent 2px 14px),conic-gradient(var(--aqua),var(--pink),var(--sun),var(--aqua));box-shadow:0 0 60px rgba(255,61,139,.55);animation:hue 7s linear infinite}
+@keyframes hue{to{filter:hue-rotate(360deg)}}
+.hello{display:inline-block;background:var(--aqua);color:var(--ink);font-weight:800;padding:6px 14px;border-radius:999px;transform:rotate(-3deg);margin:6px 0 0}
+.hero h1{font-size:clamp(3.4rem,17vw,6rem);line-height:.86;color:var(--paper);text-shadow:4px 4px 0 var(--pink)}
+.hero h1 em{font-style:normal;color:var(--sun);display:block}
+.hero h1 small{display:block;font-family:var(--body);font-weight:800;font-size:.2em;letter-spacing:.22em;text-transform:uppercase;text-shadow:none;color:var(--aqua);margin-top:16px}
+.asss{margin:0;font-family:var(--display);font-size:1.8rem;line-height:1;color:var(--paper)}.asss b{color:var(--pink);font-weight:400}
+.btn svg{width:20px;height:20px;flex:none}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%;max-width:400px}
+.tile{background:var(--paper);color:var(--ink);border-radius:14px;padding:12px 4px 8px;display:flex;flex-direction:column;align-items:center}
+.tile:nth-child(odd){transform:rotate(-3deg)}.tile:nth-child(even){transform:rotate(2.5deg)}
+.tile b{font-family:var(--display);font-weight:400;font-size:clamp(1.9rem,9vw,2.6rem);line-height:1;font-variant-numeric:tabular-nums}
+.tile span{font-size:.68rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.status{margin:0;font-weight:800;color:var(--sun)}
+.gone{margin:0;font-size:.9rem;color:var(--mute)}
+.gone b{color:var(--paper);font-variant-numeric:tabular-nums}
+.row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+@media (max-width:420px){.hero .row{gap:10px}.hero .row .btn{padding:12px 13px;font-size:.95rem}}
+</style>
+<section class="hero">
+  <div class="cord" aria-hidden="true"></div>
+  <div class="ball" aria-hidden="true"></div>
+  <p class="hello" id="hello">The Kick ASSS party</p>
+  <h1>Last <em>Night</em> of 2026<small>New Year's Eve at our place</small></h1>
+  <p class="asss">Kick <b>ASSS</b></p>
+  <div class="tiles" aria-label="Countdown to midnight">
+    <div class="tile"><b id="cd">--</b><span>days</span></div>
+    <div class="tile"><b id="ch">--</b><span>hrs</span></div>
+    <div class="tile"><b id="cm">--</b><span>min</span></div>
+    <div class="tile"><b id="cs">--</b><span>sec</span></div>
+  </div>
+  <p class="status" id="status">Doors open 6 pm, Thursday 31 December</p>
+  <p class="gone">2026 is <b id="pct">--</b> done. Finish it loudly.</p>
+  <div class="row">
+    <a class="btn" href="#rsvp" data-go="rsvp" data-ans="in">I'm in!</a>
+    <a class="btn maybe" href="https://wa.me/919591711451?text=Hey%20Akhil%2C%20I%27ll%20try%20my%20best%20to%20come%20and%20I%27ll%20provide%20my%20confirmation%20soon" target="_blank" rel="noopener">Maybe</a>
+    <a class="btn ghost" id="cant" href="https://wa.me/919591711451?text=Hey%20Akhil%2C%20I%20cannot%20make%20it.%20Raise%20a%20toast%20on%20my%20behalf.%20Thank%20you." target="_blank" rel="noopener">Can't make it</a>
+  </div>
+  <div class="row">
+    <a class="btn alt" href="https://www.google.com/maps/dir/?api=1&amp;destination=M%207C%20Gulmohar%20Apartments%2C%20D%20Block%2C%20Vikaspuri%2C%20New%20Delhi%20110018" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.800 7-13a7 7 0 0 0-7-7zm0 9.600a2.600 2.600 0 1 1 0-5.200 2.600 2.600 0 0 1 0 5.200z"/></svg>Navigate me</a>
+  </div>
+</section>
+
+<style>
+.tape{margin:0 -18px;background:var(--sun);color:var(--ink);overflow:hidden;transform:rotate(-2deg);padding:10px 0;font-family:var(--display);font-size:1.15rem;white-space:nowrap}
+.tape div{display:inline-block;animation:slide 22s linear infinite}
+@keyframes slide{to{transform:translateX(-50%)}}
+</style>
+<div class="tape" aria-hidden="true"><div>6 PM ONWARDS ★ VIKASPURI ★ TEN OF US ★ ONE COUNTDOWN ★ DANCING SHOES ON ★ 6 PM ONWARDS ★ VIKASPURI ★ TEN OF US ★ ONE COUNTDOWN ★ DANCING SHOES ON ★ </div></div>
+
+<style>
+.menu{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.menu a{display:flex;align-items:center;gap:12px;background:var(--deep);border:2px solid #4b2a85;border-radius:16px;padding:12px 14px;color:var(--paper);text-decoration:none;font-weight:600}
+.menu a span:last-child{color:var(--mute);font-weight:400;font-size:.9rem;display:block}
+</style>
+<section aria-labelledby="h-menu">
+  <h2 id="h-menu" style="margin-bottom:18px">Five things this invite does</h2>
+  <ol class="menu">
+    <li><a href="#map" data-go="map"><span class="num">1</span><span>Gets you to our door<span>One tap opens navigation</span></span></a></li>
+    <li><a href="#map" data-go="map"><span class="num">2</span><span>Blocks your calendar<span>So nobody double-books 31 December</span></span></a></li>
+    <li><a href="#rsvp" data-go="rsvp"><span class="num">3</span><span>Takes your RSVP, drink and song<span>Lands on Akhil's WhatsApp</span></span></a></li>
+    <li><a href="#roulette" data-go="roulette"><span class="num">4</span><span>Spins the Midnight Roulette<span>One friend, one dare, no excuses</span></span></a></li>
+    <li><a href="#album" data-go="album"><span class="num">5</span><span>Collects the after-party photos<span>One shared Google Drive folder</span></span></a></li>
+  </ol>
+</section>
+
+<style>
+.ticket{background:var(--paper);color:var(--ink);border-radius:20px;padding:22px 20px;transform:rotate(-1.2deg);display:grid;gap:14px}
+.ticket dl{margin:0;display:grid;gap:14px}
+.ticket dt{font-size:.7rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#b0125a}
+.ticket dd{margin:2px 0 0;font-family:var(--display);font-size:1.45rem;line-height:1.15}
+.ticket dd small{display:block;font-family:var(--body);font-size:.95rem;font-weight:600;margin-top:4px}
+.ticket hr{border:0;border-top:3px dashed var(--ink);opacity:.35;margin:0;width:100%}
+.ticket .btn{box-shadow:4px 4px 0 var(--ink)}
+.ticket .btn.ghost{color:var(--ink);border-color:var(--ink);box-shadow:none}
+.ticket .row{justify-content:flex-start}
+.hint{font-size:.9rem;font-weight:600;margin:0;min-height:1.3em}
+</style>
+<section id="map" aria-labelledby="h-map">
+  <div class="head"><span class="num">1</span><h2 id="h-map">Where and when</h2></div>
+  <div class="ticket">
+    <dl>
+      <div><dt>When</dt><dd>Thursday, 31 December 2026<small>6 pm onwards. We toast at midnight.</small></dd></div>
+      <div><dt>Where</dt><dd>Kick ASSS HQ, our home<small id="addr">M 7C, Gulmohar Apartments, D Block, Vikaspuri, New Delhi 110018</small></dd></div>
+    </dl>
+    <hr>
+    <div class="row">
+      <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=M%207C%20Gulmohar%20Apartments%2C%20D%20Block%2C%20Vikaspuri%2C%20New%20Delhi%20110018" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.800 7-13a7 7 0 0 0-7-7zm0 9.600a2.600 2.600 0 1 1 0-5.200 2.600 2.600 0 0 1 0 5.200z"/></svg>Navigate with Google Maps</a>
+      <a class="btn alt" id="cal" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Kick%20ASSS%20New%20Year%27s%20Eve%20Party&amp;dates=20261231T123000Z/20261231T193000Z&amp;location=M%207C%20Gulmohar%20Apartments%2C%20D%20Block%2C%20Vikaspuri%2C%20New%20Delhi%20110018&amp;details=6%20pm%20onwards.%20We%20toast%20at%20midnight." target="_blank" rel="noopener">Add to Google Calendar</a>
+      <button type="button" class="btn ghost" id="copyAddr">Copy address</button>
+    </div>
+    <p class="hint" id="addrHint" role="status"></p>
+  </div>
+</section>
+
+<style>
+.rsvp{background:var(--deep);border:2px solid #4b2a85;border-radius:22px;padding:24px 18px;display:flex;flex-direction:column;gap:20px}
+.rsvp .f{display:flex;flex-direction:column;gap:8px;font-size:.75rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--aqua)}
+.rsvp select,.rsvp textarea,.rsvp input[type=text]{font:inherit;font-size:1rem;font-weight:400;letter-spacing:0;text-transform:none;color:var(--paper);background:var(--ink);border:2px solid #4b2a85;border-radius:12px;padding:13px 14px;width:100%}
+.rsvp textarea{resize:vertical;min-height:64px}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;border:0;padding:0;margin:0;min-width:0}
+.choices.drinks{grid-template-columns:repeat(auto-fit,minmax(92px,1fr))}
+.choices legend{font-size:.75rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--aqua);padding:0;margin-bottom:8px}
+.choices label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:60px;padding:10px 6px;border:2px solid #4b2a85;border-radius:14px;background:var(--ink);cursor:pointer;text-align:center;font-weight:800;line-height:1.2}
+.choices label small{font-weight:400;font-size:.75rem;color:var(--mute)}
+.choices input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.choices label:has(input:checked){background:var(--sun);border-color:var(--sun);color:var(--ink);transform:rotate(-2deg)}
+.choices label:has(input:checked) small{color:var(--ink)}
+.preview{font-size:.92rem;color:var(--mute);margin:0;white-space:pre-wrap;border-left:4px solid var(--pink);padding-left:12px}
+.rsvp .btn[aria-disabled="true"]{background:#4b2a85;color:var(--mute);box-shadow:none}
+.rsvp .hint{color:var(--sun)}
+.rsvp [hidden]{display:none!important}
+</style>
+<section id="rsvp" aria-labelledby="h-rsvp">
+  <div class="head"><span class="num">3</span><h2 id="h-rsvp">Are you in?</h2></div>
+  <form class="rsvp" id="form">
+    <label class="f" for="who">Your name
+      <select id="who">
+        <option value="">Pick your name</option>
+        <option value="sahil">Sahil Saini</option>
+        <option value="meenal">Meenal Saini</option>
+        <option value="nupur">Nupur Kashyap</option>
+        <option value="nishtha">Nishtha Kashyap</option>
+        <option value="anshuman">Anshuman Dastidar</option>
+        <option value="tushar">Tushar Rohatgi</option>
+        <option value="anupama">Anupama Jain</option>
+        <option value="nikhil">Nikhil Jain</option>
+      </select>
+    </label>
+    <input type="radio" name="ans" id="ans-in" value="in" checked hidden>
+    <fieldset class="choices drinks">
+      <legend>Your drink (pick as many as you like)</legend>
+      <label><input type="checkbox" name="drink" id="dr-whisky" value="Whisky">Whisky</label>
+      <label><input type="checkbox" name="drink" id="dr-wine" value="Wine">Wine</label>
+      <label><input type="checkbox" name="drink" id="dr-beer" value="Beer">Beer</label>
+      <label><input type="checkbox" name="drink" id="dr-cocktail" value="Cocktail">Cocktail</label>
+      <label><input type="checkbox" name="drink" id="dr-orange" value="Orange juice">Orange juice</label>
+      <label><input type="checkbox" name="drink" id="dr-apple" value="Apple juice">Apple juice</label>
+      <label><input type="checkbox" name="drink" id="dr-mixed" value="Mixed fruit juice">Mixed fruit juice</label>
+      <label><input type="checkbox" name="drink" id="dr-none" value="No alcohol">No alcohol</label>
+      <label><input type="checkbox" name="drink" id="dr-other" value="Other">Other</label>
+    </fieldset>
+    <label class="f" for="drinkOther" id="drinkOtherWrap" hidden>Tell us your drink
+      <input type="text" id="drinkOther" maxlength="60" placeholder="Anything you like">
+    </label>
+    <label class="f" for="song">One song the playlist needs (optional)
+      <input type="text" id="song" maxlength="80" placeholder="Song and artist">
+    </label>
+    <label class="f" for="msg">A note for Akhil (optional)
+      <textarea id="msg" maxlength="200" placeholder="Food preferences, arriving late..."></textarea>
+    </label>
+    <p class="preview" id="preview">Pick your name. Your message to Akhil appears here.</p>
+    <a class="btn" id="send" href="https://wa.me/919591711451" aria-disabled="true" target="_blank" rel="noopener">Send my RSVP on WhatsApp &amp; join the WhatsApp group</a>
+    <a class="btn alt" id="joinGroup" href="https://chat.whatsapp.com/FD9ZeBPNdJfEfeouCF34AK" target="_blank" rel="noopener" hidden>Step 2: Join the party WhatsApp group</a>
+    <button type="button" class="btn ghost" id="copy">Copy the message instead</button>
+    <p class="hint" id="hint" role="status"></p>
+  </form>
+</section>
+
+<style>
+.wall{display:grid;grid-template-columns:repeat(5,1fr);gap:18px 12px;list-style:none;padding:0;margin:0}
+@media (max-width:520px){.wall{grid-template-columns:repeat(2,1fr)}}
+.wall li{background:var(--paper);color:var(--ink);padding:8px 8px 10px;border-radius:6px;box-shadow:0 8px 18px rgba(0,0,0,.45);text-align:center}
+.wall li:nth-child(4n+1){transform:rotate(-4deg)}.wall li:nth-child(4n+2){transform:rotate(3deg)}.wall li:nth-child(4n+3){transform:rotate(-2deg)}.wall li:nth-child(4n){transform:rotate(4deg)}
+.wall .ph{aspect-ratio:1;display:grid;place-items:center;background:var(--deep);color:var(--sun);font-family:var(--display);font-size:2.2rem;border-radius:3px}
+.wall img{width:100%;aspect-ratio:1;object-fit:cover;display:block;border-radius:3px}
+.wall .nm{font-family:var(--display);font-size:1.15rem;line-height:1.1;margin-top:8px}
+.wall .nm span{display:block;font-family:var(--body);font-size:.78rem;font-weight:600}
+.wall li.you{outline:4px solid var(--pink)}
+.wall li.you .nm::after{content:"That's you!";display:block;font-family:var(--body);font-size:.72rem;font-weight:800;color:#b0125a;margin-top:2px}
+.wall li.hot{outline:5px solid var(--aqua);transform:scale(1.06) rotate(0deg)}
+</style>
+<section id="crew" aria-labelledby="h-crew">
+  <h2 id="h-crew" style="margin-bottom:22px">The midnight ten</h2>
+  <ul class="wall" id="wall">
+    <li data-k="akhil"><img src="akhil.jpg" alt="Akhil"><div class="nm">Akhil<span>Your host</span></div></li>
+    <li data-k="sakshi"><img src="sakshi.jpg" alt="Sakshi"><div class="nm">Sakshi<span>Your host</span></div></li>
+    <li data-k="sahil"><img src="sahil.jpg" alt="Sahil Saini"><div class="nm">Sahil<span>Saini</span></div></li>
+    <li data-k="meenal"><img src="meenal.jpg" alt="Meenal Saini"><div class="nm">Meenal<span>Saini</span></div></li>
+    <li data-k="nupur"><img src="nupur.jpg" alt="Nupur Kashyap"><div class="nm">Nupur<span>Kashyap</span></div></li>
+    <li data-k="nishtha"><img src="nishtha.jpg" alt="Nishtha Kashyap"><div class="nm">Nishtha<span>Kashyap</span></div></li>
+    <li data-k="anshuman"><img src="anshuman.jpg" alt="Anshuman Dastidar"><div class="nm">Anshuman<span>Dastidar</span></div></li>
+    <li data-k="tushar"><img src="tushar.jpg" alt="Tushar Rohatgi"><div class="nm">Tushar<span>Rohatgi</span></div></li>
+    <li data-k="anupama"><img src="anupama.jpg" alt="Anupama Jain"><div class="nm">Anupama<span>Jain</span></div></li>
+    <li data-k="nikhil"><img src="nikhil.jpg" alt="Nikhil Jain"><div class="nm">Nikhil<span>Jain</span></div></li>
+  </ul>
+</section>
+
+<style>
+.dare{background:var(--pink);color:var(--ink);border-radius:20px;padding:22px 20px;transform:rotate(1.2deg);display:grid;gap:14px;justify-items:start}
+.dare p{margin:0}
+.dare .who{font-family:var(--display);font-size:1.9rem;line-height:1}
+.dare .what{font-weight:600;font-size:1.1rem;min-height:3em}
+.dare .btn{background:var(--ink);color:var(--sun);box-shadow:4px 4px 0 var(--sun)}
+.dare .btn:disabled{background:#8a4a6e;color:#f3dce8;box-shadow:none;cursor:not-allowed;transform:none}
+.dare .lock{font-size:.9rem;font-weight:800;background:var(--ink);color:var(--paper);padding:8px 12px;border-radius:10px;transform:rotate(-1deg)}
+.dare .lock b{color:var(--sun);font-variant-numeric:tabular-nums}
+.dare .lock[hidden]{display:none}
+</style>
+<section id="roulette" aria-labelledby="h-roul">
+  <div class="head"><span class="num">4</span><h2 id="h-roul">Midnight Roulette</h2></div>
+  <p class="sub">Switches on at the party, from 7 pm on 31 December. Then it picks one of the ten and hands them a dare. Nobody is safe.</p>
+  <div class="dare">
+    <p class="who" id="who2" aria-live="polite">Who's it going to be?</p>
+    <p class="what" id="what">Twelve dares are loaded. One of the ten gets each.</p>
+    <button type="button" class="btn" id="spin" disabled>&#128274; Opens 7 pm, 31 Dec</button>
+    <p class="lock" id="spinLock">Spin the roulette switches on at 7 pm, 31 December, at the party. Unlocks in <b id="spinLeft">--</b></p>
+  </div>
+</section>
+
+<style>
+.album{background:var(--aqua);color:var(--ink);border-radius:20px;padding:22px 20px;transform:rotate(-1deg);display:grid;gap:14px;justify-items:start}
+.album p{margin:0;font-weight:600}
+.album .btn{background:var(--ink);color:var(--paper);box-shadow:4px 4px 0 var(--pink)}
+.album .btn[aria-disabled="true"]{opacity:.55;box-shadow:none}
+footer{text-align:center;color:var(--mute);font-size:.9rem}
+footer b{font-family:var(--display);font-weight:400;color:var(--sun);font-size:1.5rem;display:block;margin-bottom:4px}
+</style>
+<section id="album" aria-labelledby="h-album">
+  <div class="head"><span class="num">5</span><h2 id="h-album">After-party photos</h2></div>
+  <div class="album">
+    <p id="albumText">Everything from the night goes into one shared album. Akhil is setting it up, and this button switches on when the link is ready.</p>
+    <a class="btn" id="albumBtn" href="#album" aria-disabled="true" target="_blank" rel="noopener">Album opens soon</a>
+  </div>
+</section>
+
+<footer><b>See you on the other side of midnight.</b>Akhil, Sakshi, Seher &amp; Sahaay</footer>
+</main>
+
+<script>
+(function(){
+// ---- Host settings ----
+var HOST_WHATSAPP="919591711451";   // digits only with country code, e.g. 9198XXXXXXXX. Empty = guest picks the chat.
+var ALBUM_URL="https://drive.google.com/drive/folders/1-vKF8w4N2Z4oXOLcSfClPx0VEppJeDhg";       // https link to the shared photo album. Empty = button stays off.
+var GUESTS={sahil:"Sahil Saini",meenal:"Meenal Saini",nupur:"Nupur Kashyap",nishtha:"Nishtha Kashyap",anshuman:"Anshuman Dastidar",tushar:"Tushar Rohatgi",anupama:"Anupama Jain",nikhil:"Nikhil Jain"};
+var ADDRESS="M 7C, Gulmohar Apartments, D Block, Vikaspuri, New Delhi 110018";
+var $=function(id){return document.getElementById(id)};
+var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
+function pad(n){return(n<10?"0":"")+n}
+
+// ---- Countdown: doors 6 pm IST 31 Dec, midnight IST 1 Jan 2027 ----
+var DOORS=Date.UTC(2026,11,31,12,30,0),END=Date.UTC(2026,11,31,18,30,0),START=Date.UTC(2025,11,31,18,30,0),done=false,SPIN_AT=Date.UTC(2026,11,31,13,30,0),spinOn=null; // roulette unlocks 7 pm IST, 31 Dec
+function tick(){
+  var now=Date.now(),left=Math.max(0,END-now),frac=Math.min(1,Math.max(0,(now-START)/(END-START)));
+  var s=Math.floor(left/1000);
+  $("cd").textContent=pad(Math.floor(s/86400));$("ch").textContent=pad(Math.floor(s%86400/3600));$("cm").textContent=pad(Math.floor(s%3600/60));$("cs").textContent=pad(s%60);
+  $("pct").textContent=(frac*100).toFixed(4)+"%";
+  $("status").textContent=now>=END?"Happy 2027! Photos go in the album below.":now>=DOORS?"The party is ON. Get here!":"Doors open 6 pm, Thursday 31 December";
+  if(now>=END&&!done){done=true;celebrate();}
+  spinState(now);
+}
+tick();setInterval(tick,1000);
+
+// ---- In-page jumps keep the personal #name in the link ----
+document.addEventListener("click",function(e){
+  var a=e.target.closest&&e.target.closest("[data-go]");if(!a)return;
+  e.preventDefault();var t=$(a.getAttribute("data-go")),ans=a.getAttribute("data-ans");
+  if(ans){$("ans-"+ans).checked=true;update();if(ans==="in"){var r=a.getBoundingClientRect();burst(r.left+r.width/2,r.top);}}if(t)t.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});
+});
+
+// ---- Personal link: add #sahil, #meenal ... to the invite link ----
+function personalise(){
+  var k=location.hash.slice(1).toLowerCase(),name=GUESTS[k];if(!name)return;
+  $("hello").textContent=name.split(" ")[0]+", you're on the Kick ASSS list!";
+  var lis=$("wall").children;for(var i=0;i<lis.length;i++)lis[i].classList.toggle("you",lis[i].getAttribute("data-k")===k);
+  if(!$("who").value){$("who").value=k;update();}
+}
+window.addEventListener("hashchange",personalise);
+
+// ---- Address copy ----
+$("copyAddr").addEventListener("click",function(){
+  var fail=function(){$("addrHint").textContent="Couldn't copy. Press and hold the address to copy it.";};
+  try{navigator.clipboard.writeText(ADDRESS).then(function(){$("addrHint").textContent="Address copied.";},fail);}catch(err){fail();}
+});
+
+// ---- Midnight Roulette ----
+var DARES=["gives the midnight toast. Thirty seconds, no notes.","picks the next three songs. No complaints allowed.","does a Bollywood hook step, right now.","confesses their most embarrassing moment of 2026.","announces one resolution, and the whole room holds them to it.","is the official photographer for the next 15 minutes.","does an impression of someone in this room. Everyone else guesses.","refills every glass before sitting down.","tells the story of how they joined this gang.","leads the ten-second countdown at midnight. Loudest voice wins.","sings two lines of the last song they played on their phone.","calls the first group selfie of 2027."];
+var spinning=false;
+function spinState(now){
+  var on=now>=SPIN_AT,b=$("spin");
+  if(on!==spinOn){spinOn=on;b.disabled=!on;b.innerHTML=on?"Spin the roulette":"&#128274; Opens 7 pm, 31 Dec";$("spinLock").hidden=on;if(on&&!spinning)$("what").textContent="It's on! Hit spin and watch the photos above.";}
+  if(!on){var s=Math.floor((SPIN_AT-now)/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);
+    $("spinLeft").textContent=d>0?d+" days "+h+" hrs":h>0?h+" hrs "+m+" min":m+" min "+pad(s%60)+" sec";}
+}
+function land(li){
+  var k=li.getAttribute("data-k");
+  $("who2").textContent=li.querySelector(".nm").firstChild.textContent+"...";
+  $("what").textContent="..."+DARES[Math.floor(Math.random()*DARES.length)];
+  var b=li.getBoundingClientRect();burst(b.left+b.width/2,b.top+b.height/2);
+}
+$("spin").addEventListener("click",function(){
+  if(spinning||Date.now()<SPIN_AT)return;var lis=$("wall").children,n=lis.length,target=Math.floor(Math.random()*n);
+  var clear=function(){for(var i=0;i<n;i++)lis[i].classList.remove("hot");};
+  $("crew").scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"});
+  if(reduce){clear();lis[target].classList.add("hot");land(lis[target]);return;}
+  spinning=true;$("who2").textContent="Spinning...";$("what").textContent="";
+  var steps=n*3+target,i=0;
+  (function step(){clear();lis[i%n].classList.add("hot");
+    if(i===steps){spinning=false;land(lis[i%n]);return;}
+    i++;setTimeout(step,70+Math.pow(i/steps,3)*380);})();
+});
+
+// ---- RSVP message ----
+function picked(name){var r=document.querySelector('input[name="'+name+'"]:checked');return r?r.value:""}
+function drinks(){
+  var out=[],cs=document.querySelectorAll('input[name="drink"]:checked');
+  for(var i=0;i<cs.length;i++){
+    if(cs[i].value==="Other"){var t=$("drinkOther").value.trim();out.push(t||"Other");}
+    else out.push(cs[i].value);
+  }
+  return out.join(", ");
+}
+function message(){
+  var k=$("who").value,a=picked("ans");if(!k||!a)return"";
+  var line={in:"I'm IN for New Year's Eve on 31 December, 6 pm onwards. Save me a glass!",maybe:"I'm a MAYBE for New Year's Eve on 31 December. I'll confirm soon.",out:"Sadly I CAN'T make New Year's Eve on 31 December. Raise a toast for me!"}[a];
+  var m="Hi Akhil! "+GUESTS[k]+" here. "+line,d=drinks(),song=$("song").value.trim(),note=$("msg").value.trim();
+  if(a!=="out"&&d)m+="\nMy drinks: "+d;
+  if(a!=="out"&&song)m+="\nSong request: "+song;
+  if(note)m+="\nNote: "+note;
+  return m;
+}
+function update(){
+  var m=message(),send=$("send");
+  $("preview").textContent=m||"Pick your name. Your message to Akhil appears here.";
+  send.setAttribute("aria-disabled",m?"false":"true");
+  var ansNow=picked("ans");if(!sentOnce)send.innerHTML=ansNow==="out"?"Send my RSVP on WhatsApp":"Send my RSVP on WhatsApp &amp; join the WhatsApp group";
+  send.href="https://wa.me/"+HOST_WHATSAPP+(m?"?text="+encodeURIComponent(m):"");
+  if(m)$("hint").textContent="";
+  $("cant").href="https://wa.me/"+HOST_WHATSAPP+"?text="+encodeURIComponent("Hey Akhil, I cannot make it. Raise a toast on my behalf. Thank you.");
+}
+$("form").addEventListener("submit",function(e){e.preventDefault()});
+$("form").addEventListener("input",update);
+$("form").addEventListener("change",function(e){
+  if(e.target.id==="dr-other"){$("drinkOtherWrap").hidden=!e.target.checked;if(e.target.checked)$("drinkOther").focus();}
+  update();
+  if(e.target.name==="ans"&&e.target.value==="in"){var b=e.target.parentNode.getBoundingClientRect();burst(b.left+b.width/2,b.top);burst(b.left+b.width/2-80,b.top-60);burst(b.left+b.width/2+80,b.top-90);}
+});
+var sentOnce=false,awaitingJoin=false;
+$("send").addEventListener("click",function(e){
+  if(!message()){e.preventDefault();$("hint").textContent="Pick your name first.";return;}
+  if(picked("ans")==="out"){$("hint").textContent="Press Send in WhatsApp. We'll miss you!";return;}
+  sentOnce=true;awaitingJoin=true;
+  this.innerHTML="Step 1 done: RSVP opened in WhatsApp";
+  $("joinGroup").hidden=false;
+  $("hint").textContent="Press Send in WhatsApp, then come back here and tap Step 2 to join the group.";
+});
+document.addEventListener("visibilitychange",function(){
+  if(document.visibilityState==="visible"&&awaitingJoin){
+    var j=$("joinGroup");j.scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"});
+    setTimeout(function(){var r=j.getBoundingClientRect();burst(r.left+r.width/2,r.top);},400);
+  }
+});
+$("joinGroup").addEventListener("click",function(){awaitingJoin=false;$("hint").textContent="See you in the group!";});
+$("copy").addEventListener("click",function(){
+  var m=message();if(!m){$("hint").textContent="Pick your name first.";return;}
+  var fail=function(){$("hint").textContent="Couldn't copy. Press and hold the message above to copy it.";};
+  try{navigator.clipboard.writeText(m).then(function(){$("hint").textContent="Copied. Paste it to Akhil on WhatsApp.";},fail);}catch(err){fail();}
+});
+
+// ---- Album ----
+if(/^https:\/\//.test(ALBUM_URL)){
+  $("albumBtn").href=ALBUM_URL;$("albumBtn").setAttribute("aria-disabled","false");$("albumBtn").textContent="Open the photo folder";
+  $("albumText").textContent="Everything from the night goes into one shared Google Drive folder. Add your photos and see everyone else's.";
+}else{$("albumBtn").addEventListener("click",function(e){e.preventDefault();});}
+
+personalise();update();
+
+// ---- Confetti ----
+var cv=$("sky"),cx=cv.getContext("2d"),W=0,H=0,parts=[],raf=0,COLORS=["#ffd23f","#ff3d8b","#3df2e0","#fff6e5"];
+function size(){var dpr=Math.min(2,window.devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);}
+function loop(){
+  cx.clearRect(0,0,W,H);
+  for(var j=parts.length-1;j>=0;j--){var p=parts[j];p.x+=p.vx;p.y+=p.vy;p.vy+=.12;p.vx*=.985;p.r+=p.s;p.life-=.009;
+    if(p.life<=0||p.y>H+20){parts.splice(j,1);continue;}
+    cx.save();cx.globalAlpha=Math.min(1,p.life*2);cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-4,-2.5,8,5);cx.restore();}
+  raf=parts.length?requestAnimationFrame(loop):0;
+}
+function burst(x,y){if(reduce)return;
+  for(var i=0;i<60;i++){var a=Math.random()*6.28,v=Math.random()*6+2;parts.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-3,r:Math.random()*6,s:(Math.random()-.5)*.4,life:1,c:COLORS[i%4]});}
+  if(!raf)raf=requestAnimationFrame(loop);}
+function celebrate(){if(reduce)return;var n=0,iv=setInterval(function(){burst(Math.random()*W,Math.random()*H*.6);if(++n>24)clearInterval(iv);},350);}
+window.addEventListener("resize",size);size();
+})();
+</script>
+</body>
+</html>
