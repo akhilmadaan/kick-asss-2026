@@ -265,6 +265,24 @@ footer b{font-family:var(--display);font-weight:400;color:var(--sun);font-size:1
   </div>
 </section>
 
+<style>
+.board{display:grid;gap:12px;list-style:none;margin:0;padding:0}
+.board li{display:flex;gap:12px;align-items:flex-start;background:var(--deep);border:2px solid #4b2a85;border-radius:16px;padding:12px}
+.board img{width:54px;height:54px;border-radius:50%;object-fit:cover;flex:none;border:3px solid var(--sun)}
+.board .who{flex:1;min-width:0}
+.board b{font-family:var(--display);font-weight:400;font-size:1.2rem;color:var(--paper)}
+.board p{margin:3px 0 0;font-size:.92rem;color:var(--mute);overflow-wrap:anywhere}
+.board p span{color:var(--aqua);font-weight:800}
+.board .edit{font:inherit;font-size:.8rem;font-weight:800;background:none;border:2px solid var(--mute);color:var(--paper);border-radius:999px;padding:6px 12px;cursor:pointer;flex:none}
+.waiting{color:var(--mute);margin:14px 0 0;font-size:.92rem}
+</style>
+<section id="board" aria-labelledby="h-board">
+  <div class="head"><span class="num">6</span><h2 id="h-board">Who's bringing what</h2></div>
+  <p class="sub">Everyone's picks, live. Changed your mind? Tap Change on your card, update it and send again.</p>
+  <ul class="board" id="boardList" aria-live="polite"></ul>
+  <p class="waiting" id="boardWait">Loading the picks...</p>
+</section>
+
 <footer><b>See you on the other side of midnight.</b>Akhil, Sakshi, Seher &amp; Sahaay</footer>
 </main>
 
@@ -372,6 +390,7 @@ function update(){
 $("form").addEventListener("submit",function(e){e.preventDefault()});
 $("form").addEventListener("input",update);
 $("form").addEventListener("change",function(e){
+  if(e.target.id==="who"){sentOnce=false;fillFrom(e.target.value);}
   if(e.target.id==="dr-other"){$("drinkOtherWrap").hidden=!e.target.checked;if(e.target.checked)$("drinkOther").focus();}
   update();
   if(e.target.name==="ans"&&e.target.value==="in"){var b=e.target.parentNode.getBoundingClientRect();burst(b.left+b.width/2,b.top);burst(b.left+b.width/2-80,b.top-60);burst(b.left+b.width/2+80,b.top-90);}
@@ -380,7 +399,7 @@ var sentOnce=false,awaitingJoin=false;
 $("send").addEventListener("click",function(e){
   if(!message()){e.preventDefault();$("hint").textContent="Pick your name first.";return;}
   if(picked("ans")==="out"){$("hint").textContent="Press Send in WhatsApp. We'll miss you!";return;}
-  sentOnce=true;awaitingJoin=true;
+  sentOnce=true;awaitingJoin=true;saveBoard();
   this.innerHTML="Step 1 done: RSVP opened in WhatsApp";
   $("joinGroup").hidden=false;
   $("hint").textContent="Press Send in WhatsApp, then come back here and tap Step 2 to join the group.";
@@ -403,6 +422,41 @@ if(/^https:\/\//.test(ALBUM_URL)){
   $("albumBtn").href=ALBUM_URL;$("albumBtn").setAttribute("aria-disabled","false");$("albumBtn").textContent="Open the photo folder";
   $("albumText").textContent="Everything from the night goes into one shared Google Drive folder. Add your photos and see everyone else's.";
 }else{$("albumBtn").addEventListener("click",function(e){e.preventDefault();});}
+
+// ---- Who's bringing what: shared board stored in Akhil's Google Sheet ----
+var STORE="https://script.google.com/macros/s/AKfycbznhhlxsNkLZ-pUzO6iBcTdxVOOsadDBvQGMJuum0fTnc2Fvo769e6DVAdBPYbb3No/exec",BOARD=[];
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function renderBoard(list){
+  BOARD=list||[];var rows=BOARD.filter(function(r){return GUESTS[r.key];});
+  $("boardList").innerHTML=rows.map(function(r){
+    var l=[];if(r.drinks)l.push('<p><span>Drinks:</span> '+esc(r.drinks)+'</p>');if(r.song)l.push('<p><span>Song:</span> '+esc(r.song)+'</p>');if(r.note)l.push('<p><span>Note:</span> '+esc(r.note)+'</p>');if(!l.length)l.push('<p>Coming! No picks yet.</p>');
+    return '<li><img src="'+esc(r.key)+'.jpg" alt=""><div class="who"><b>'+esc(GUESTS[r.key].split(" ")[0])+' is in</b>'+l.join("")+'</div><button type="button" class="edit" data-edit="'+esc(r.key)+'">Change</button></li>';
+  }).join("");
+  var missing=Object.keys(GUESTS).filter(function(k){return !rows.some(function(r){return r.key===k;});}).map(function(k){return GUESTS[k].split(" ")[0];});
+  $("boardWait").textContent=!rows.length?"No picks yet. Be the first!":missing.length?"Still waiting on: "+missing.join(", ")+".":"Everyone's in. Full house!";
+}
+function loadBoard(){fetch(STORE).then(function(r){return r.json();}).then(function(d){if(d&&d.ok){renderBoard(d.list);var k=$("who").value;if(k&&!drinks()&&!$("song").value&&!$("msg").value)fillFrom(k);}}).catch(function(){if(!BOARD.length)$("boardWait").textContent="Couldn't load the picks right now. Try refreshing.";});}
+function saveBoard(){
+  var k=$("who").value;if(!k)return;
+  var p={action:"save",key:k,name:GUESTS[k],answer:"in",drinks:drinks(),song:$("song").value.trim(),note:$("msg").value.trim()};
+  var qs=Object.keys(p).map(function(x){return x+"="+encodeURIComponent(p[x]);}).join("&");
+  fetch(STORE+"?"+qs).then(function(r){return r.json();}).then(function(d){if(d&&d.ok)renderBoard(d.list);}).catch(function(){});
+}
+function fillFrom(k){
+  var r=null;for(var i=0;i<BOARD.length;i++)if(BOARD[i].key===k)r=BOARD[i];if(!r)return;
+  var ds=String(r.drinks||"").split(", ").filter(Boolean),boxes=document.querySelectorAll('input[name="drink"]'),known={},others=[];
+  for(var j=0;j<boxes.length;j++){if(boxes[j].value!=="Other"){known[boxes[j].value]=1;boxes[j].checked=ds.indexOf(boxes[j].value)>=0;}}
+  ds.forEach(function(d){if(!known[d]&&d!=="Other")others.push(d);});
+  var oth=$("dr-other");oth.checked=others.length>0||ds.indexOf("Other")>=0;$("drinkOther").value=others.join(", ");$("drinkOtherWrap").hidden=!oth.checked;
+  $("song").value=r.song||"";$("msg").value=r.note||"";update();
+}
+document.addEventListener("click",function(e){
+  var b=e.target.closest&&e.target.closest("[data-edit]");if(!b)return;
+  var k=b.getAttribute("data-edit");$("who").value=k;sentOnce=false;fillFrom(k);update();
+  $("hint").textContent="Update your picks, then tap the button again to save them.";
+  $("rsvp").scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});
+});
+loadBoard();setInterval(loadBoard,60000);
 
 personalise();update();
 
