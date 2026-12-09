@@ -190,7 +190,7 @@ a:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible
       <textarea id="msg" maxlength="200" placeholder="Food preferences, arriving late..."></textarea>
     </label>
     <p class="preview" id="preview">Pick your name. Your message to Akhil appears here.</p>
-    <a class="btn" id="send" href="https://wa.me/919591711451" aria-disabled="true" target="_blank" rel="noopener">Send my RSVP on WhatsApp &amp; join the WhatsApp group</a>
+    <a class="btn" id="send" href="https://wa.me/919591711451" aria-disabled="true" target="_blank" rel="noopener">I'm in - join the WhatsApp group</a>
     <a class="btn alt" id="joinGroup" href="https://chat.whatsapp.com/FD9ZeBPNdJfEfeouCF34AK" target="_blank" rel="noopener" hidden>Step 2: Join the party WhatsApp group</a>
     <button type="button" class="btn ghost" id="copy">Copy the message instead</button>
     <p class="hint" id="hint" role="status"></p>
@@ -363,7 +363,7 @@ function update(){
   var m=message(),send=$("send");
   $("preview").textContent=m||"Pick your name. Your message to Akhil appears here.";
   send.setAttribute("aria-disabled",m?"false":"true");
-  var ansNow=picked("ans");if(!sentOnce)send.innerHTML=ansNow==="out"?"Send my RSVP on WhatsApp":"Send my RSVP on WhatsApp &amp; join the WhatsApp group";
+  var ansNow=picked("ans");if(!sentOnce)send.innerHTML=ansNow==="out"?"Send my RSVP on WhatsApp":"I'm in - join the WhatsApp group";
   send.href="https://wa.me/"+HOST_WHATSAPP+(m?"?text="+encodeURIComponent(m):"");
   if(m)$("hint").textContent="";
   $("cant").href="https://wa.me/"+HOST_WHATSAPP+"?text="+encodeURIComponent("Hey Akhil, I cannot make it. Raise a toast on my behalf. Thank you.");
