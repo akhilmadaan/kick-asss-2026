@@ -86,7 +86,7 @@ a:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible
 .tape div{display:inline-block;animation:slide 22s linear infinite}
 @keyframes slide{to{transform:translateX(-50%)}}
 </style>
-<div class="tape" aria-hidden="true"><div>6 PM ONWARDS ★ VIKASPURI ★ THIRTEEN OF US ★ ONE COUNTDOWN ★ DANCING SHOES ON ★ 6 PM ONWARDS ★ VIKASPURI ★ THIRTEEN OF US ★ ONE COUNTDOWN ★ DANCING SHOES ON ★ </div></div>
+<div class="tape" aria-hidden="true"><div>6 PM ONWARDS ★ VIKASPURI ★ FOURTEEN OF US ★ ONE COUNTDOWN ★ DANCING SHOES ON ★ 6 PM ONWARDS ★ VIKASPURI ★ FOURTEEN OF US ★ ONE COUNTDOWN ★ DANCING SHOES ON ★ </div></div>
 
 <style>
 .menu{list-style:none;margin:0;padding:0;display:grid;gap:10px}
@@ -166,9 +166,10 @@ a:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible
         <option value="tushar">Tushar Rohatgi</option>
         <option value="anupama">Anupama Jain</option>
         <option value="nikhil">Nikhil Jain</option>
-        <option value="abhinav">Abhinav</option>
+        <option value="abhinav">Abhinav Sethi</option>
         <option value="sandeep">Sandeep</option>
-        <option value="anshica">Anshica</option>
+        <option value="anshica">Anshica Grover</option>
+        <option value="aditi">Aditi Sethi</option>
       </select>
     </label>
     <input type="radio" name="ans" id="ans-in" value="in" checked hidden>
@@ -215,7 +216,7 @@ a:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible
 .wall li.hot{outline:5px solid var(--aqua);transform:scale(1.06) rotate(0deg)}
 </style>
 <section id="crew" aria-labelledby="h-crew">
-  <h2 id="h-crew" style="margin-bottom:22px">The midnight thirteen</h2>
+  <h2 id="h-crew" style="margin-bottom:22px">The midnight fourteen</h2>
   <ul class="wall" id="wall">
     <li data-k="akhil"><img src="akhil.jpg" alt="Akhil"><div class="nm">Akhil<span>Your host</span></div></li>
     <li data-k="sakshi"><img src="sakshi.jpg" alt="Sakshi"><div class="nm">Sakshi<span>Your host</span></div></li>
@@ -227,9 +228,10 @@ a:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible
     <li data-k="tushar"><img src="tushar.jpg" alt="Tushar Rohatgi"><div class="nm">Tushar<span>Rohatgi</span></div></li>
     <li data-k="anupama"><img src="anupama.jpg" alt="Anupama Jain"><div class="nm">Anupama<span>Jain</span></div></li>
     <li data-k="nikhil"><img src="nikhil.jpg" alt="Nikhil Jain"><div class="nm">Nikhil<span>Jain</span></div></li>
-    <li data-k="abhinav"><img src="abhinav.jpg" alt="Abhinav"><div class="nm">Abhinav</div></li>
+    <li data-k="abhinav"><img src="abhinav.jpg" alt="Abhinav Sethi"><div class="nm">Abhinav<span>Sethi</span></div></li>
     <li data-k="sandeep"><img src="sandeep.jpg" alt="Sandeep"><div class="nm">Sandeep</div></li>
-    <li data-k="anshica"><img src="anshica.jpg" alt="Anshica"><div class="nm">Anshica</div></li>
+    <li data-k="anshica"><img src="anshica.jpg" alt="Anshica Grover"><div class="nm">Anshica<span>Grover</span></div></li>
+    <li data-k="aditi"><img src="aditi.jpg" alt="Aditi Sethi"><div class="nm">Aditi<span>Sethi</span></div></li>
   </ul>
 </section>
 
@@ -246,10 +248,10 @@ a:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible
 </style>
 <section id="roulette" aria-labelledby="h-roul">
   <div class="head"><span class="num">4</span><h2 id="h-roul">Midnight Roulette</h2></div>
-  <p class="sub">Switches on at the party, from 7 pm on 31 December. Then it picks one of the thirteen and hands them a dare. Nobody is safe.</p>
+  <p class="sub">Switches on at the party, from 7 pm on 31 December. Then it picks one of the fourteen and hands them a dare. Nobody is safe.</p>
   <div class="dare">
     <p class="who" id="who2" aria-live="polite">Who's it going to be?</p>
-    <p class="what" id="what">Twelve dares are loaded. One of the thirteen gets each.</p>
+    <p class="what" id="what">Twelve dares are loaded. One of the fourteen gets each.</p>
     <button type="button" class="btn" id="spin" disabled>&#128274; Opens 7 pm, 31 Dec</button>
     <p class="lock" id="spinLock">Spin the roulette switches on at 7 pm, 31 December, at the party. Unlocks in <b id="spinLeft">--</b></p>
   </div>
@@ -297,7 +299,7 @@ footer b{font-family:var(--display);font-weight:400;color:var(--sun);font-size:1
 // ---- Host settings ----
 var HOST_WHATSAPP="919591711451";   // digits only with country code, e.g. 9198XXXXXXXX. Empty = guest picks the chat.
 var ALBUM_URL="https://drive.google.com/drive/folders/1-vKF8w4N2Z4oXOLcSfClPx0VEppJeDhg";       // https link to the shared photo album. Empty = button stays off.
-var GUESTS={sakshi:"Sakshi Madaan",sahil:"Sahil Saini",meenal:"Meenal Saini",nupur:"Nupur Kashyap",nishtha:"Nishtha Kashyap",anshuman:"Anshuman Dastidar",tushar:"Tushar Rohatgi",anupama:"Anupama Jain",nikhil:"Nikhil Jain",abhinav:"Abhinav",sandeep:"Sandeep",anshica:"Anshica"};
+var GUESTS={sakshi:"Sakshi Madaan",sahil:"Sahil Saini",meenal:"Meenal Saini",nupur:"Nupur Kashyap",nishtha:"Nishtha Kashyap",anshuman:"Anshuman Dastidar",tushar:"Tushar Rohatgi",anupama:"Anupama Jain",nikhil:"Nikhil Jain",abhinav:"Abhinav Sethi",sandeep:"Sandeep",anshica:"Anshica Grover",aditi:"Aditi Sethi"};
 var ADDRESS="M 7C, Gulmohar Apartments, D Block, Vikaspuri, New Delhi 110018";
 var $=function(id){return document.getElementById(id)};
 var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
